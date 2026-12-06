@@ -1,175 +1,678 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body {font-family: Arial, Helvetica, sans-serif;}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaBank | Internet Banking</title>
 
-/* Full-width input fields */
-input[type=text], input[type=password] {
-  width: 100%;
-  padding: 12px 20px;
-  margin: 8px 0;
-  display: inline-block;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
-}
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-/* Set a style for all buttons */
-button {
-  background-color: #1082f3;
-  color: white;
-  padding: 14px 20px;
-  margin: 8px 0;
-  border: none;
-  cursor: pointer;
-  width: 100%;
-}
-
-button:hover {
-  opacity: 0.8;
-}
-
-/* Extra styles for the cancel button */
-.cancelbtn {
-  width: auto;
-  padding: 10px 18px;
-  background-color: #f44336;
-}
-
-/* Center the image and position the close button */
-.imgcontainer {
-  text-align: center;
-  margin: 24px 0 12px 0;
-  position: relative;
-}
-
-img.avatar {
-  width: 40%;
-  border-radius: 50%;
-}
-
-.container {
-  padding: 16px;
-}
-
-span.psw {
-  float: right;
-  padding-top: 16px;
-}
-
-/* The Modal (background) */
-.modal {
-  display: none; /* Hidden by default */
-  position: fixed; /* Stay in place */
-  z-index: 1; /* Sit on top */
-  left: 0;
-  top: 0;
-  width: 100%; /* Full width */
-  height: 100%; /* Full height */
-  overflow: auto; /* Enable scroll if needed */
-  background-color: rgb(0,0,0); /* Fallback color */
-  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-  padding-top: 60px;
-}
-
-/* Modal Content/Box */
-.modal-content {
-  background-color: #fefefe;
-  margin: 5% auto 15% auto; /* 5% from the top, 15% from the bottom and centered */
-  border: 1px solid #888;
-  width: 80%; /* Could be more or less, depending on screen size */
-}
-
-/* The Close Button (x) */
-.close {
-  position: absolute;
-  right: 25px;
-  top: 0;
-  color: #000;
-  font-size: 35px;
-  font-weight: bold;
-}
-
-.close:hover,
-.close:focus {
-  color: red;
-  cursor: pointer;
-}
-
-/* Add Zoom Animation */
-.animate {
-  -webkit-animation: animatezoom 0.6s;
-  animation: animatezoom 0.6s
-}
-
-@-webkit-keyframes animatezoom {
-  from {-webkit-transform: scale(0)}
-  to {-webkit-transform: scale(1)}
-}
-
-@keyframes animatezoom {
-  from {transform: scale(0)}
-  to {transform: scale(1)}
-}
-
-/* Change styles for span and cancel button on extra small screens */
-@media screen and (max-width: 300px) {
-  span.psw {
-     display: block;
-     float: none;
-  }
-  .cancelbtn {
-     width: 100%;
-  }
-}
-</style>
-</head>
-<body align=center bgcolor="ede8e7">
-
-<h2>Login to HDFC InternetBanking</h2>
-
-<button onclick="document.getElementById('id01').style.display='block'" style="width:auto;">Login</button>
-
-<div id="id01" class="modal">
-
-  <form class="modal-content animate" action="/action_page.php" method="post">
-    <div class="imgcontainer">
-      <span onclick="document.getElementById('id01').style.display='none'" class="close" title="Close Modal">&times;</span>
-      <h2>Welcome to HDFC Bank InternetBanking</h2>
-    </div>
-
-    <div class="container">
-      <label for="uname"><b>Username</b></label>
-      <input type="text" placeholder="Enter Username" name="uname" required>
-
-      <label for="psw"><b>Password</b></label>
-      <input type="password" placeholder="Enter Password" name="psw" required>
-
-      <button type="submit">Login</button>
-      <label>
-        <input type="checkbox" checked="checked" name="remember"> Remember me
-      </label>
-    </div>
-
-    <div class="container" style="background-color:#f1f1f1">
-      <button type="button" onclick="document.getElementById('id01').style.display='none'" class="cancelbtn">Cancel</button>
-      <span class="psw">Forgot <a href="#">password?</a></span>
-    </div>
-  </form>
-</div>
-
-<script>
-// Get the modal
-var modal = document.getElementById('id01');
-
-// When the user clicks anywhere outside of the modal, close it
-window.onclick = function(event) {
-    if (event.target == modal) {
-        modal.style.display = "none";
+    :root {
+      --navy: #071b3a;
+      --blue: #2463eb;
+      --cyan: #55d6d0;
+      --ink: #17243b;
+      --muted: #718096;
+      --line: #e8edf5;
+      --bg: #f5f8fd;
     }
-}
-</script>
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .wrap {
+      width: min(1160px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    .top-strip {
+      background: #06152e;
+      color: #c4d2e8;
+      font-size: 12px;
+      padding: 9px 0;
+    }
+
+    .strip-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .topbar {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #edf1f7;
+    }
+
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font: 800 22px Manrope;
+      color: var(--navy);
+    }
+
+    .brand-icon {
+      height: 40px;
+      width: 40px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(145deg, #2c73f4, #42c9ce);
+      font-size: 21px;
+    }
+
+    .brand em {
+      font-style: normal;
+      color: var(--blue);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 32px;
+      color: #59677e;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .navlinks a:hover { color: var(--blue); }
+
+    .login {
+      background: var(--blue);
+      color: white;
+      padding: 12px 19px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 83% 18%, #2359a4 0, transparent 30%),
+        linear-gradient(115deg, #061630, #092c60 58%, #124b8e);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 55px;
+      padding: 65px 0 78px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid #9bd7e54a;
+      background: #ffffff0d;
+      color: #bcecf0;
+      border-radius: 30px;
+      padding: 8px 13px;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .pill span {
+      width: 6px;
+      height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font: 800 clamp(42px, 5.4vw, 66px)/1.07 Manrope;
+      letter-spacing: -3px;
+      margin: 22px 0 18px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #75e2e0, #76b7ff);
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 510px;
+      color: #c2d2e8;
+      font-size: 15px;
+      line-height: 1.85;
+      margin-bottom: 29px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-white {
+      background: white;
+      color: #0a2852;
+    }
+
+    .btn-glass {
+      border: 1px solid #ffffff4d;
+      color: white;
+      background: #ffffff0c;
+    }
+
+    .trust-row {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      color: #b7c9df;
+      font-size: 11px;
+    }
+
+    /* BANK CARD */
+
+    .visual {
+      position: relative;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bank-card {
+      position: relative;
+      width: min(390px, 100%);
+      height: 235px;
+      padding: 26px 28px;
+      border-radius: 22px;
+      background: linear-gradient(130deg, #ffffff38, #ffffff0b 60%),
+                  linear-gradient(120deg, #214d85, #0c2850);
+      border: 1px solid #ffffff65;
+      box-shadow: 0 30px 65px #0006;
+      backdrop-filter: blur(14px);
+      transform: rotate(-5deg);
+      z-index: 2;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      color: #f5fbff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card-chip {
+      width: 43px;
+      height: 32px;
+      margin-top: 31px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #fff0bd, #c8a75c);
+    }
+
+    .card-no {
+      font-size: 20px;
+      letter-spacing: 3px;
+      margin-top: 18px;
+      color: white;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+      color: #dce9f9;
+      font-size: 9px;
+    }
+
+    .float-box {
+      position: absolute;
+      z-index: 3;
+      background: white;
+      color: var(--ink);
+      padding: 13px 16px;
+      border-radius: 13px;
+      box-shadow: 0 14px 35px #00132f35;
+      font-size: 11px;
+    }
+
+    .float-box strong {
+      display: block;
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .float-one { right: -5px; top: 34px; }
+    .float-two { left: -8px; bottom: 28px; }
+
+    /* STATISTICS */
+
+    .stats {
+      position: relative;
+      margin-top: -32px;
+    }
+
+    .stats-inner {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      box-shadow: 0 15px 38px #15365b0c;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 22px 10px;
+    }
+
+    .stat {
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child { border: 0; }
+
+    .stat strong {
+      font: 800 23px Manrope;
+      color: var(--navy);
+    }
+
+    .stat p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* SERVICES */
+
+    .section { padding: 82px 0; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .overline {
+      color: var(--blue);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 11px;
+    }
+
+    h2 {
+      font: 800 32px Manrope;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 25px;
+      transition: .25s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 17px 35px #183c6712;
+    }
+
+    .service-icon {
+      width: 47px;
+      height: 47px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #edf4ff;
+      color: var(--blue);
+      font-size: 22px;
+      margin-bottom: 19px;
+    }
+
+    .service h3 {
+      font: 700 16px Manrope;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+
+    .service p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* BOTTOM SECTION */
+
+    .bottom-cta {
+      background: linear-gradient(110deg, #0a2854, #1455a0);
+      border-radius: 20px;
+      padding: 34px 38px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .bottom-cta h2 { color: white; font-size: 24px; }
+    .bottom-cta p { color: #c4d7ef; font-size: 12px; }
+    .bottom-cta .btn { background: white; color: #0a2854; }
+
+    .security-note {
+      margin-top: 25px;
+      padding: 15px 18px;
+      border: 1px solid #dce9f8;
+      background: #eef6ff;
+      border-radius: 12px;
+      color: #526b89;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: #06152e;
+      color: #9fb2cc;
+      padding: 25px 0;
+      font-size: 11px;
+      margin-top: 50px;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .foot strong { color: white; }
+
+    /* MOBILE RESPONSIVE */
+
+    @media(max-width:800px) {
+      .navlinks { display: none; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 55px 0 75px;
+      }
+      .visual { min-height: 310px; }
+      .services { grid-template-columns: 1fr; }
+      .section { padding: 65px 0; }
+      .bottom-cta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media(max-width:480px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav { height: 68px; }
+      h1 { letter-spacing: -2px; }
+      .stats-inner { padding: 18px 4px; }
+      .stat strong { font-size: 19px; }
+      .bank-card { height: 215px; padding: 23px; }
+      .card-no { font-size: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-strip">
+    <div class="wrap strip-inner">
+      <span>Welcome to a smarter way to bank</span>
+      <span>✦ Simple. Secure. Convenient.</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <nav class="wrap nav">
+      <a class="brand" href="#">
+        <span class="brand-icon">N</span>
+        Nova<em>Bank</em>
+      </a>
+
+      <div class="navlinks">
+        <a href="#home">Home</a>
+        <a href="#services">Our Services</a>
+        <a href="#security">Security</a>
+        <a href="#about">About Us</a>
+      </div>
+
+      <a class="login" href="#services">Explore Banking ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+
+        <div>
+          <div class="pill">
+            <span></span>
+            Your money, your way
+          </div>
+
+          <h1>
+            Welcome to<br>
+            <span>Internet Banking.</span>
+          </h1>
+
+          <p class="lead">
+            Experience banking that moves with you.
+            Manage your everyday banking with a beautifully
+            simple digital experience, designed around your convenience.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-white" href="#services">
+              Discover our services →
+            </a>
+
+            <a class="btn btn-glass" href="#security">
+              Why choose NovaBank?
+            </a>
+          </div>
+
+          <div class="trust-row">
+            <span>✓ Easy to explore</span>
+            <span>✓ Designed for you</span>
+            <span>✓ Available anytime</span>
+          </div>
+        </div>
+
+        <div class="visual">
+
+          <div class="float-box float-one">
+            Digital banking
+            <strong>Anytime, anywhere</strong>
+          </div>
+
+          <div class="bank-card">
+            <div class="card-head">
+              <span>NOVABANK</span>
+              <span>✦ VISA</span>
+            </div>
+
+            <div class="card-chip"></div>
+
+            <div class="card-no">
+              •••• &nbsp; •••• &nbsp; •••• &nbsp; 2048
+            </div>
+
+            <div class="card-foot">
+              <span>DEMO CARD</span>
+              <span>VALID THRU 12/30</span>
+            </div>
+          </div>
+
+          <div class="float-box float-two">
+            ✓ Made for convenience
+            <strong>Bank with confidence</strong>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <div class="wrap stats">
+      <div class="stats-inner">
+
+        <div class="stat">
+          <strong>24/7</strong>
+          <p>Banking convenience</p>
+        </div>
+
+        <div class="stat">
+          <strong>One place</strong>
+          <p>Your everyday banking</p>
+        </div>
+
+        <div class="stat">
+          <strong>Simple</strong>
+          <p>Easy digital experience</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+
+    <section class="section wrap" id="services">
+
+      <div class="section-head">
+        <div class="overline">Banking made easy</div>
+
+        <h2>Everything you need, in one place.</h2>
+
+        <p>
+          Explore helpful services designed to make
+          everyday banking feel effortless.
+        </p>
+      </div>
+
+      <div class="services">
+
+        <article class="service">
+          <div class="service-icon">⇄</div>
+          <h3>Money Transfers</h3>
+          <p>
+            Explore a convenient way to move money and
+            learn about everyday digital payment services.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">▤</div>
+          <h3>Account Services</h3>
+          <p>
+            Get a clear, organised view of the account
+            tools and services modern banking can offer.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">◷</div>
+          <h3>Anytime Banking</h3>
+          <p>
+            Your banking journey can fit your schedule,
+            wherever the day happens to take you.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM SECTION -->
+
+    <section class="wrap" id="about">
+
+      <div class="bottom-cta">
+        <div>
+          <h2>A better banking experience starts here.</h2>
+          <p>
+            Explore the simple side of digital banking with NovaBank.
+          </p>
+        </div>
+
+        <a class="btn" href="#home">Back to top ↑</a>
+      </div>
+
+      <div class="security-note" id="security">
+        <strong>Demo & security notice:</strong>
+        NovaBank is a fictional frontend website created for
+        HTML/CSS practice. This page does not connect to a real bank,
+        provide account access, accept credentials, or process payments.
+        Never enter real banking details on a demo website.
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 <strong>NovaBank</strong> · Internet Banking Demo</span>
+      <span>Designed for learning · Not a real financial institution</span>
+    </div>
+  </footer>
 
 </body>
 </html>
