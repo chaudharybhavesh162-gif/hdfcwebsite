@@ -1,175 +1,1036 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body {font-family: Arial, Helvetica, sans-serif;}
 
-/* Full-width input fields */
-input[type=text], input[type=password] {
-  width: 100%;
-  padding: 12px 20px;
-  margin: 8px 0;
-  display: inline-block;
-  border: 1px solid #ccc;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SureShield | Insurance Made Simple</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --deep: #082c36;
+  --green: #13a887;
+  --mint: #a8f0d9;
+  --ink: #18313a;
+  --muted: #71838a;
+  --bg: #f4f8f7;
+  --line: #e4eeeb;
+}
+
+* {
   box-sizing: border-box;
 }
 
-/* Set a style for all buttons */
-button {
-  background-color: #1082f3;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.wrap {
+  width: min(1160px, calc(100% - 48px));
+  margin: auto;
+}
+
+/* TOP BAR */
+
+.topline {
+  background: #06232c;
+  color: #c4ddd9;
+  font-size: 11px;
+  padding: 9px 0;
+}
+
+.topline-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* NAVIGATION */
+
+header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #eaf0ee;
+}
+
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 22px Manrope;
+  color: var(--deep);
+  letter-spacing: -.8px;
+}
+
+.brandmark {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #10a987, #7ce0c3);
+  color: #063b39;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.brand em {
+  font-style: normal;
+  color: var(--green);
+}
+
+.links {
+  display: flex;
+  gap: 29px;
+  font-size: 13px;
+  color: #60747a;
+  font-weight: 600;
+}
+
+.links a:hover {
+  color: var(--green);
+}
+
+.navbtn {
+  background: var(--green);
   color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* HERO SECTION */
+
+.hero {
+  background:
+    radial-gradient(ellipse at 82% 20%, #147d70 0, transparent 31%),
+    linear-gradient(115deg, #06242e, #0a4148 58%, #0d665b);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border: 1px solid #ffffff16;
+  border-radius: 50%;
+  right: -160px;
+  top: -320px;
+  box-shadow: 0 0 0 55px #ffffff08,
+              0 0 0 115px #ffffff06;
+}
+
+.hero-grid {
+  min-height: 510px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 55px;
+  padding: 65px 0 75px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border: 1px solid #a8f0d94a;
+  border-radius: 30px;
+  background: #ffffff0d;
+  color: #baf4e4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.eyebrow i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+h1 {
+  font: 800 clamp(42px, 5.2vw, 64px)/1.08 Manrope;
+  letter-spacing: -2.8px;
+  margin: 22px 0 18px;
+}
+
+h1 span {
+  background: linear-gradient(90deg, #a8f0d9, #83d9ee);
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  max-width: 520px;
+  color: #c7dedb;
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 0 0 29px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   padding: 14px 20px;
-  margin: 8px 0;
-  border: none;
-  cursor: pointer;
-  width: 100%;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
 }
 
-button:hover {
-  opacity: 0.8;
+.btn:hover {
+  transform: translateY(-2px);
 }
 
-/* Extra styles for the cancel button */
-.cancelbtn {
-  width: auto;
-  padding: 10px 18px;
-  background-color: #f44336;
+.btn-light {
+  background: #fff;
+  color: #073a3b;
+  box-shadow: 0 10px 25px #001b1c35;
 }
 
-/* Center the image and position the close button */
-.imgcontainer {
-  text-align: center;
-  margin: 24px 0 12px 0;
+.btn-outline {
+  border: 1px solid #ffffff55;
+  color: #fff;
+  background: #ffffff0c;
+}
+
+.trust {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  color: #c0d9d5;
+  font-size: 11px;
+}
+
+.trust b {
+  color: #8ce5c9;
+  margin-right: 5px;
+}
+
+/* SHIELD CARD */
+
+.visual {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
 }
 
-img.avatar {
-  width: 40%;
+.halo {
+  position: absolute;
+  width: 330px;
+  height: 280px;
+  background: #28c6a366;
+  filter: blur(65px);
   border-radius: 50%;
 }
 
-.container {
-  padding: 16px;
+.shield-card {
+  position: relative;
+  z-index: 2;
+  width: min(390px, 100%);
+  min-height: 290px;
+  padding: 27px;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #ffffff35, #ffffff0b 65%),
+              linear-gradient(130deg, #176f68, #093d49);
+  border: 1px solid #ffffff60;
+  box-shadow: 0 28px 65px #001b205e;
+  backdrop-filter: blur(12px);
+  transform: rotate(-4deg);
 }
 
-span.psw {
-  float: right;
-  padding-top: 16px;
+.shield-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #eafff8;
+  font: 700 12px Manrope;
+  letter-spacing: 1px;
 }
 
-/* The Modal (background) */
-.modal {
-  display: none; /* Hidden by default */
-  position: fixed; /* Stay in place */
-  z-index: 1; /* Sit on top */
-  left: 0;
-  top: 0;
-  width: 100%; /* Full width */
-  height: 100%; /* Full height */
-  overflow: auto; /* Enable scroll if needed */
-  background-color: rgb(0,0,0); /* Fallback color */
-  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-  padding-top: 60px;
+.shield-icon {
+  width: 76px;
+  height: 86px;
+  margin: 28px auto 20px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0, 92% 17%, 85% 70%,
+                   50% 100%, 15% 70%, 8% 17%);
+  background: linear-gradient(145deg, #baf4df, #42c6a4);
+  color: #07534a;
+  font-size: 36px;
 }
 
-/* Modal Content/Box */
-.modal-content {
-  background-color: #fefefe;
-  margin: 5% auto 15% auto; /* 5% from the top, 15% from the bottom and centered */
-  border: 1px solid #888;
-  width: 80%; /* Could be more or less, depending on screen size */
+.shield-card h3 {
+  text-align: center;
+  font: 800 19px Manrope;
+  margin: 0 0 7px;
+  color: #fff;
 }
 
-/* The Close Button (x) */
-.close {
+.shield-card p {
+  text-align: center;
+  font-size: 11px;
+  color: #cde9e1;
+  margin: 0;
+}
+
+.float {
   position: absolute;
-  right: 25px;
-  top: 0;
-  color: #000;
-  font-size: 35px;
-  font-weight: bold;
+  z-index: 3;
+  background: #fff;
+  color: var(--ink);
+  padding: 13px 16px;
+  border-radius: 13px;
+  box-shadow: 0 14px 35px #001c2535;
+  font-size: 11px;
 }
 
-.close:hover,
-.close:focus {
-  color: red;
-  cursor: pointer;
+.float strong {
+  display: block;
+  font-size: 14px;
+  margin-top: 4px;
 }
 
-/* Add Zoom Animation */
-.animate {
-  -webkit-animation: animatezoom 0.6s;
-  animation: animatezoom 0.6s
+.float-a {
+  right: -4px;
+  top: 30px;
 }
 
-@-webkit-keyframes animatezoom {
-  from {-webkit-transform: scale(0)}
-  to {-webkit-transform: scale(1)}
+.float-b {
+  left: -10px;
+  bottom: 24px;
 }
 
-@keyframes animatezoom {
-  from {transform: scale(0)}
-  to {transform: scale(1)}
+.float-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 9px;
+  background: #e3f8f0;
+  color: #0a9b77;
+  margin-right: 7px;
 }
 
-/* Change styles for span and cancel button on extra small screens */
-@media screen and (max-width: 300px) {
-  span.psw {
-     display: block;
-     float: none;
+/* STATS */
+
+.stats {
+  position: relative;
+  z-index: 2;
+  margin-top: -30px;
+}
+
+.stats-inner {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: 0 15px 38px #153b350d;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 22px 10px;
+}
+
+.stat {
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child {
+  border: 0;
+}
+
+.stat strong {
+  font: 800 22px Manrope;
+  color: var(--deep);
+}
+
+.stat p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* INSURANCE PLANS */
+
+.section {
+  padding: 78px 0;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.overline {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font: 800 31px Manrope;
+  color: var(--deep);
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.section-head p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.plan {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 25px;
+  transition: .25s;
+}
+
+.plan:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 17px 35px #173c3212;
+  border-color: #cce7dd;
+}
+
+.plan-icon {
+  width: 49px;
+  height: 49px;
+  border-radius: 14px;
+  background: #e8f8f2;
+  color: #078b70;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.plan h3 {
+  font: 700 17px Manrope;
+  color: var(--deep);
+  margin: 0 0 8px;
+}
+
+.plan p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin: 0 0 16px;
+}
+
+.learn {
+  font-size: 12px;
+  color: #078d72;
+  font-weight: 800;
+}
+
+/* WHY CHOOSE US */
+
+.why {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.why-main {
+  background: linear-gradient(140deg, #0a343e, #0d6559);
+  color: white;
+  border-radius: 19px;
+  padding: 30px;
+}
+
+.why-main h2 {
+  color: white;
+  font-size: 27px;
+}
+
+.why-main p {
+  color: #c6e1da;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.why-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.why-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.why-item b {
+  display: block;
+  color: var(--deep);
+  font: 700 14px Manrope;
+  margin: 9px 0 5px;
+}
+
+.why-item span {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.tick {
+  color: var(--green);
+  font-size: 20px;
+}
+
+/* CTA */
+
+.cta {
+  background: linear-gradient(110deg, #0a343e, #0d7464);
+  border-radius: 20px;
+  padding: 34px 38px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cta h2 {
+  color: #fff;
+  font-size: 24px;
+}
+
+.cta p {
+  color: #c9e5dc;
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.cta .btn {
+  background: #fff;
+  color: #07443e;
+  white-space: nowrap;
+}
+
+.disclaimer {
+  margin-top: 22px;
+  padding: 15px 18px;
+  background: #edf7f4;
+  border: 1px solid #d7ebe4;
+  border-radius: 12px;
+  color: #56736c;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+  background: #06232c;
+  color: #a9c3be;
+  padding: 25px 0;
+  margin-top: 48px;
+  font-size: 11px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.foot strong {
+  color: #fff;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:800px) {
+  .links {
+    display: none;
   }
-  .cancelbtn {
-     width: 100%;
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 54px 0 70px;
+  }
+
+  .visual {
+    min-height: 330px;
+  }
+
+  .plans {
+    grid-template-columns: 1fr;
+  }
+
+  .why {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 62px 0;
+  }
+
+  .cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media(max-width:480px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .nav {
+    height: 68px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .hero-grid {
+    padding-top: 45px;
+  }
+
+  h1 {
+    letter-spacing: -2px;
+  }
+
+  .stats-inner {
+    padding: 18px 3px;
+  }
+
+  .stat strong {
+    font-size: 18px;
+  }
+
+  .stat p {
+    font-size: 10px;
+  }
+
+  .shield-card {
+    min-height: 270px;
+    padding: 23px;
+  }
+
+  .float-a {
+    right: 0;
+  }
+
+  .float-b {
+    left: 0;
+  }
+
+  .why-points {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cta {
+    padding: 27px 23px;
   }
 }
 </style>
 </head>
-<body align=center bgcolor="ede8e7">
 
-<h2>Welcome to HDFC Insurance</h2>
+<body>
 
-<button onclick="document.getElementById('id01').style.display='block'" style="width:auto;">Login</button>
+<!-- TOP BAR -->
 
-<div id="id01" class="modal">
-
-  <form class="modal-content animate" action="/action_page.php" method="post">
-    <div class="imgcontainer">
-      <span onclick="document.getElementById('id01').style.display='none'" class="close" title="Close Modal">&times;</span>
-      <h2>Login to Insurance Website</h2>
-    </div>
-
-    <div class="container">
-      <label for="uname"><b>Username</b></label>
-      <input type="text" placeholder="Enter Username" name="uname" required>
-
-      <label for="psw"><b>Password</b></label>
-      <input type="password" placeholder="Enter Password" name="psw" required>
-
-      <button type="submit">Login</button>
-      <label>
-        <input type="checkbox" checked="checked" name="remember"> Remember me
-      </label>
-    </div>
-
-    <div class="container" style="background-color:#f1f1f1">
-      <button type="button" onclick="document.getElementById('id01').style.display='none'" class="cancelbtn">Cancel</button>
-      <span class="psw">Forgot <a href="#">password?</a></span>
-    </div>
-  </form>
+<div class="topline">
+  <div class="wrap topline-inner">
+    <span>Protection for the things that matter</span>
+    <span>✦ Plan smart. Live confident.</span>
+  </div>
 </div>
 
-<script>
-// Get the modal
-var modal = document.getElementById('id01');
+<!-- NAVIGATION -->
 
-// When the user clicks anywhere outside of the modal, close it
-window.onclick = function(event) {
-    if (event.target == modal) {
-        modal.style.display = "none";
-    }
-}
-</script>
+<header>
+  <nav class="wrap nav">
+
+    <a class="brand" href="#">
+      <span class="brandmark">S</span>
+      Sure<em>Shield</em>
+    </a>
+
+    <div class="links">
+      <a href="#home">Home</a>
+      <a href="#plans">Our Plans</a>
+      <a href="#why">Why Us</a>
+      <a href="#about">About</a>
+    </div>
+
+    <a class="navbtn" href="#plans">Explore Plans ↗</a>
+
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+  <div class="wrap hero-grid">
+
+    <div>
+
+      <div class="eyebrow">
+        <i></i>
+        Protection starts here
+      </div>
+
+      <h1>
+        Protect what<br>
+        <span>matters most.</span>
+      </h1>
+
+      <p class="lead">
+        Life is full of possibilities. Feel more prepared
+        for the unexpected with insurance options designed
+        to help protect your health, your family, and the
+        things you value.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-light" href="#plans">
+          Explore Insurance Plans →
+        </a>
+
+        <a class="btn btn-outline" href="#why">
+          Discover SureShield
+        </a>
+      </div>
+
+      <div class="trust">
+        <span><b>✓</b> Clear information</span>
+        <span><b>✓</b> Flexible options</span>
+        <span><b>✓</b> Support when you need it</span>
+      </div>
+
+    </div>
+
+    <div class="visual">
+
+      <div class="halo"></div>
+
+      <div class="float float-a">
+        Peace of mind
+        <strong>Plan for tomorrow</strong>
+      </div>
+
+      <div class="shield-card">
+
+        <div class="shield-head">
+          <span>SURESHIELD</span>
+          <span>✦ PROTECTION</span>
+        </div>
+
+        <div class="shield-icon">✓</div>
+
+        <h3>Your world. Protected.</h3>
+
+        <p>
+          Thoughtful cover for life's important moments
+        </p>
+
+      </div>
+
+      <div class="float float-b">
+        <span class="float-icon">✓</span>
+        Protection made simple
+        <strong>Explore with confidence</strong>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+
+<div class="wrap stats">
+
+  <div class="stats-inner">
+
+    <div class="stat">
+      <strong>Life</strong>
+      <p>Protect your loved ones</p>
+    </div>
+
+    <div class="stat">
+      <strong>Health</strong>
+      <p>Prepare for medical needs</p>
+    </div>
+
+    <div class="stat">
+      <strong>Future</strong>
+      <p>Plan with more confidence</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- INSURANCE PLANS -->
+
+<section class="section wrap" id="plans">
+
+  <div class="section-head">
+
+    <div class="overline">
+      Explore our coverage
+    </div>
+
+    <h2>
+      Protection for every part of life.
+    </h2>
+
+    <p>
+      Discover different types of insurance and learn
+      what each one is designed to protect.
+    </p>
+
+  </div>
+
+  <div class="plans">
+
+    <article class="plan">
+
+      <div class="plan-icon">♡</div>
+
+      <h3>Health Insurance</h3>
+
+      <p>
+        Explore coverage options that can help with
+        eligible medical and hospital expenses,
+        subject to policy terms.
+      </p>
+
+      <a class="learn" href="#about">
+        Learn more →
+      </a>
+
+    </article>
+
+    <article class="plan">
+
+      <div class="plan-icon">⌂</div>
+
+      <h3>Life Insurance</h3>
+
+      <p>
+        Learn how life insurance may provide financial
+        support to your chosen beneficiaries,
+        according to the policy.
+      </p>
+
+      <a class="learn" href="#about">
+        Learn more →
+      </a>
+
+    </article>
+
+    <article class="plan">
+
+      <div class="plan-icon">◇</div>
+
+      <h3>Vehicle Insurance</h3>
+
+      <p>
+        Explore protection options for your car or
+        two-wheeler, including applicable third-party
+        or own-damage cover.
+      </p>
+
+      <a class="learn" href="#about">
+        Learn more →
+      </a>
+
+    </article>
+
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="section wrap" id="why">
+
+  <div class="why">
+
+    <div class="why-main">
+
+      <div class="overline" style="color:#a8f0d9">
+        The SureShield approach
+      </div>
+
+      <h2>
+        Make informed choices with confidence.
+      </h2>
+
+      <p>
+        Insurance can feel complicated. Start with clear
+        information, understand what a policy covers,
+        and compare the details before making a decision.
+      </p>
+
+    </div>
+
+    <div class="why-points">
+
+      <div class="why-item">
+        <span class="tick">✓</span>
+        <b>Clear explanations</b>
+        <span>
+          Understand key features and policy terms.
+        </span>
+      </div>
+
+      <div class="why-item">
+        <span class="tick">◇</span>
+        <b>Options to compare</b>
+        <span>
+          Review cover, exclusions and limits.
+        </span>
+      </div>
+
+      <div class="why-item">
+        <span class="tick">♡</span>
+        <b>People first</b>
+        <span>
+          Think about the needs that matter to you.
+        </span>
+      </div>
+
+      <div class="why-item">
+        <span class="tick">⌁</span>
+        <b>Plan ahead</b>
+        <span>
+          Consider your needs as life changes.
+        </span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="wrap" id="about">
+
+  <div class="cta">
+
+    <div>
+      <h2>
+        A little preparation can go a long way.
+      </h2>
+
+      <p>
+        Explore insurance basics and take the time
+        to choose cover that suits your needs.
+      </p>
+    </div>
+
+    <a class="btn" href="#plans">
+      View coverage options ↑
+    </a>
+
+  </div>
+
+  <div class="disclaimer">
+
+    <strong>Important demo notice:</strong>
+
+    SureShield is a fictional frontend website created
+    for HTML/CSS learning. It is not an insurance company
+    and does not sell policies, collect personal information,
+    provide quotes, or process claims.
+
+    Actual insurance coverage, exclusions, waiting periods,
+    premiums and benefits depend on the insurer's policy wording.
+    Review official policy documents before purchasing insurance.
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="wrap foot">
+
+    <span>
+      © 2026 <strong>SureShield</strong>
+      · Insurance Website Demo
+    </span>
+
+    <span>
+      Designed for learning · Not a real insurance provider
+    </span>
+
+  </div>
+
+</footer>
 
 </body>
 </html>
