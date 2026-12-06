@@ -1,173 +1,564 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaBank - Mobile Banking</title>
+
 <style>
-body {font-family: Arial, Helvetica, sans-serif;}
-
-/* Full-width input fields */
-input[type=text], input[type=password] {
-  width: 100%;
-  padding: 12px 20px;
-  margin: 8px 0;
-  display: inline-block;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-/* Set a style for all buttons */
-button {
-  background-color: #1082f3;
-  color: white;
-  padding: 14px 20px;
-  margin: 8px 0;
-  border: none;
-  cursor: pointer;
-  width: 100%;
+body {
+    background: #f3f5fa;
+    color: #18233d;
 }
 
-button:hover {
-  opacity: 0.8;
+header {
+    background: #101a35;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* Extra styles for the cancel button */
-.cancelbtn {
-  width: auto;
-  padding: 10px 18px;
-  background-color: #f44336;
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #a995ff;
 }
 
-/* Center the image and position the close button */
-.imgcontainer {
-  text-align: center;
-  margin: 24px 0 12px 0;
-  position: relative;
+nav a {
+    color: #d8def0;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
 }
 
-img.avatar {
-  width: 40%;
-  border-radius: 50%;
+nav a:hover {
+    color: #a995ff;
 }
 
-.container {
-  padding: 16px;
+.hero {
+    background: linear-gradient(120deg, #101a35, #382b75);
+    color: white;
+    padding: 65px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
 }
 
-span.psw {
-  float: right;
-  padding-top: 16px;
+.hero-content {
+    max-width: 520px;
 }
 
-/* The Modal (background) */
-.modal {
-  display: none; /* Hidden by default */
-  position: fixed; /* Stay in place */
-  z-index: 1; /* Sit on top */
-  left: 0;
-  top: 0;
-  width: 100%; /* Full width */
-  height: 100%; /* Full height */
-  overflow: auto; /* Enable scroll if needed */
-  background-color: rgb(0,0,0); /* Fallback color */
-  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-  padding-top: 60px;
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.2;
+    margin-bottom: 18px;
 }
 
-/* Modal Content/Box */
-.modal-content {
-  background-color: #fefefe;
-  margin: 5% auto 15% auto; /* 5% from the top, 15% from the bottom and centered */
-  border: 1px solid #888;
-  width: 80%; /* Could be more or less, depending on screen size */
+.hero p {
+    color: #d5d8ed;
+    line-height: 1.7;
+    margin-bottom: 25px;
 }
 
-/* The Close Button (x) */
-.close {
-  position: absolute;
-  right: 25px;
-  top: 0;
-  color: #000;
-  font-size: 35px;
-  font-weight: bold;
+.primary-btn {
+    display: inline-block;
+    background: #a995ff;
+    color: #171b3b;
+    padding: 14px 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
-.close:hover,
-.close:focus {
-  color: red;
-  cursor: pointer;
+.bank-card {
+    background: linear-gradient(135deg, #a995ff, #6652c9);
+    width: 320px;
+    min-height: 195px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+    color: white;
 }
 
-/* Add Zoom Animation */
-.animate {
-  -webkit-animation: animatezoom 0.6s;
-  animation: animatezoom 0.6s
+.bank-card h3 {
+    margin-bottom: 35px;
 }
 
-@-webkit-keyframes animatezoom {
-  from {-webkit-transform: scale(0)}
-  to {-webkit-transform: scale(1)}
+.bank-card h2 {
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
 
-@keyframes animatezoom {
-  from {transform: scale(0)}
-  to {transform: scale(1)}
+.bank-card p {
+    color: #eeeaff;
+    font-size: 13px;
 }
 
-/* Change styles for span and cancel button on extra small screens */
-@media screen and (max-width: 300px) {
-  span.psw {
-     display: block;
-     float: none;
-  }
-  .cancelbtn {
-     width: 100%;
-  }
+.section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #758099;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 25px;
+}
+
+.balance-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.balance-card p {
+    color: #758099;
+    margin-bottom: 15px;
+}
+
+.balance-card h2 {
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.balance-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.balance-actions button {
+    border: none;
+    background: #eeeaff;
+    color: #5745b0;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.balance-actions button:hover {
+    background: #ddd5ff;
+}
+
+.quick-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.quick-card h3 {
+    margin-bottom: 20px;
+}
+
+.quick-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+    display: flex;
+    justify-content: space-between;
+    color: #59647b;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service {
+    background: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+.service:hover {
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.service h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.service p {
+    color: #758099;
+    font-size: 12px;
+}
+
+.transactions {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+th, td {
+    padding: 17px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+}
+
+th {
+    color: #758099;
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+}
+
+.credit {
+    color: #159b67;
+    font-weight: bold;
+}
+
+.debit {
+    color: #e05260;
+    font-weight: bold;
+}
+
+.spend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.spend-card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+}
+
+.spend-card h3 {
+    margin-bottom: 18px;
+}
+
+.progress {
+    background: #edf0f7;
+    height: 10px;
+    border-radius: 10px;
+    margin: 12px 0 22px;
+    overflow: hidden;
+}
+
+.progress div {
+    background: linear-gradient(90deg, #6652c9, #a995ff);
+    height: 100%;
+    border-radius: 10px;
+}
+
+.spend-card p {
+    color: #758099;
+    font-size: 14px;
+}
+
+footer {
+    background: #101a35;
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer p {
+    color: #b8c0d4;
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+@media(max-width: 850px) {
+    nav {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .bank-card {
+        width: 100%;
+    }
+
+    .dashboard,
+    .spend-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 450px) {
+    .services {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .balance-card h2 {
+        font-size: 28px;
+    }
 }
 </style>
 </head>
-<body align=center bgcolor="ede8e7">
 
-<h2>Login to HDFC MobileBanking</h2>
+<body>
 
-<button onclick="document.getElementById('id01').style.display='block'" style="width:auto;">Login</button>
+<header>
+    <div class="logo">NexaBank.</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#services">Services</a>
+        <a href="#transactions">Transactions</a>
+    </nav>
+</header>
 
-<div id="id01" class="modal">
-
-  <form class="modal-content animate" action="/action_page.php" method="post">
-    <div class="imgcontainer">
-      <span onclick="document.getElementById('id01').style.display='none'" class="close" title="Close Modal">&times;</span>
-      <h2>Welcome to HDFC Bank MobileBanking</h2>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Banking Made Simple. Life Made Better.</h1>
+        <p>
+            Experience a modern digital banking interface.
+            Explore account summaries, transactions and
+            convenient banking features in one place.
+        </p>
+        <a href="#dashboard" class="primary-btn">Explore Dashboard</a>
     </div>
 
-    <div class="container">
-      <label for="uname"><b>Username</b></label>
-      <input type="text" placeholder="Enter Username" name="uname" required>
+    <div class="bank-card">
+        <h3>NexaBank Premium</h3>
+        <h2>•••• •••• •••• 4821</h2>
+        <p>DEMO CUSTOMER</p>
+        <p>PREMIUM ACCOUNT</p>
+    </div>
+</section>
 
-      <label for="psw"><b>Password</b></label>
-      <input type="password" placeholder="Enter Password" name="psw" required>
-
-      <button type="submit">Login</button>
-      <label>
-        <input type="checkbox" checked="checked" name="remember"> Remember me
-      </label>
+<section class="section" id="dashboard">
+    <div class="section-title">
+        <h2>Account Overview</h2>
+        <p>Your sample banking dashboard</p>
     </div>
 
-    <div class="container" style="background-color:#f1f1f1">
-      <button type="button" onclick="document.getElementById('id01').style.display='none'" class="cancelbtn">Cancel</button>
-      <span class="psw">Forgot <a href="#">password?</a></span>
+    <div class="dashboard">
+
+        <div class="balance-card">
+            <p>Available Balance (Demo)</p>
+            <h2 id="balance">₹2,45,850.00</h2>
+
+            <div class="balance-actions">
+                <button onclick="toggleBalance()">Show / Hide</button>
+                <button onclick="demoMessage()">Transfer</button>
+                <button onclick="demoMessage()">Statement</button>
+            </div>
+        </div>
+
+        <div class="quick-card">
+            <h3>Account Details</h3>
+            <div class="quick-item">
+                <span>Account Type</span>
+                <strong>Savings</strong>
+            </div>
+            <div class="quick-item">
+                <span>Account Number</span>
+                <strong>XXXX 4582</strong>
+            </div>
+            <div class="quick-item">
+                <span>Branch</span>
+                <strong>Digital Branch</strong>
+            </div>
+            <div class="quick-item">
+                <span>Account Status</span>
+                <strong style="color:#159b67">Demo Active</strong>
+            </div>
+        </div>
+
     </div>
-  </form>
-</div>
+</section>
+
+<section class="section" id="services">
+    <div class="section-title">
+        <h2>Banking Services</h2>
+        <p>Explore common digital banking features</p>
+    </div>
+
+    <div class="services">
+        <div class="service">
+            <div class="service-icon">💸</div>
+            <h3>Money Transfer</h3>
+            <p>Sample transfer interface</p>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">📱</div>
+            <h3>Mobile Banking</h3>
+            <p>Digital account access</p>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">💳</div>
+            <h3>Debit Card</h3>
+            <p>Card management overview</p>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">📊</div>
+            <h3>Statements</h3>
+            <p>Transaction history overview</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="transactions">
+    <div class="section-title">
+        <h2>Recent Transactions</h2>
+        <p>Illustrative account activity</p>
+    </div>
+
+    <div class="transactions">
+        <table>
+            <tr>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+            </tr>
+
+            <tr>
+                <td>Salary Credit</td>
+                <td>05 Dec 2026</td>
+                <td>Credit</td>
+                <td class="credit">+ ₹45,000</td>
+            </tr>
+
+            <tr>
+                <td>Shopping</td>
+                <td>04 Dec 2026</td>
+                <td>Debit</td>
+                <td class="debit">- ₹2,500</td>
+            </tr>
+
+            <tr>
+                <td>Electricity Bill</td>
+                <td>03 Dec 2026</td>
+                <td>Debit</td>
+                <td class="debit">- ₹1,800</td>
+            </tr>
+
+            <tr>
+                <td>Refund Received</td>
+                <td>02 Dec 2026</td>
+                <td>Credit</td>
+                <td class="credit">+ ₹3,200</td>
+            </tr>
+
+            <tr>
+                <td>Food Payment</td>
+                <td>01 Dec 2026</td>
+                <td>Debit</td>
+                <td class="debit">- ₹650</td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <h2>Spending Overview</h2>
+        <p>Sample monthly expense breakdown</p>
+    </div>
+
+    <div class="spend-grid">
+        <div class="spend-card">
+            <h3>Monthly Spending</h3>
+            <h2>₹18,500</h2>
+            <p>Illustrative monthly expenses</p>
+        </div>
+
+        <div class="spend-card">
+            <h3>Expense Categories</h3>
+
+            <p>Shopping - 65%</p>
+            <div class="progress"><div style="width:65%"></div></div>
+
+            <p>Food - 45%</p>
+            <div class="progress"><div style="width:45%"></div></div>
+
+            <p>Bills - 30%</p>
+            <div class="progress"><div style="width:30%"></div></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h2>NexaBank.</h2>
+    <p>Smart Banking. Simple Living.</p>
+    <p>
+        © 2026 NexaBank Demo Project. All rights reserved.<br>
+        Fictional banking interface for frontend and DevOps practice.
+        No real accounts, transfers or banking services are provided.
+    </p>
+</footer>
 
 <script>
-// Get the modal
-var modal = document.getElementById('id01');
+let hidden = false;
 
-// When the user clicks anywhere outside of the modal, close it
-window.onclick = function(event) {
-    if (event.target == modal) {
-        modal.style.display = "none";
-    }
+function toggleBalance() {
+    const balance = document.getElementById("balance");
+
+    hidden = !hidden;
+
+    balance.innerText = hidden
+        ? "₹ ••••••••"
+        : "₹2,45,850.00";
+}
+
+function demoMessage() {
+    alert("This is a demo banking website. No real transaction is performed.");
 }
 </script>
 
